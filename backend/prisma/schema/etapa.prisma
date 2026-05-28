@@ -1,0 +1,20 @@
+// =============================== etapa.prisma ==========================
+// Modelo da entidade Etapa
+// Relação N:N com Funcionario via join table implícita
+// ======================================================================
+
+model Etapa {
+  id             Int         @id @default(autoincrement())
+  nome           String
+  prazo          DateTime
+  status         StatusEtapa
+  codigoAeronave String
+  aeronave       Aeronave    @relation(fields: [codigoAeronave], references: [codigo])
+  funcionarios   Funcionario[]
+}
+
+enum StatusEtapa {
+  PENDENTE
+  ANDAMENTO
+  CONCLUIDA
+}

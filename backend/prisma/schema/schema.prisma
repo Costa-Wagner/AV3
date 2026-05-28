@@ -1,0 +1,13 @@
+// =============================== schema.prisma ========================
+// Configuração principal do Prisma ORM
+// Define o banco de dados e habilita múltiplos arquivos de schema
+// ======================================================================
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["prismaSchemaFolder", "driverAdapters"]
+}
+
+datasource db {
+  provider = "mysql"
+}

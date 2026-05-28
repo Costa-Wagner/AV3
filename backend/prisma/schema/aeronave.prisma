@@ -1,0 +1,23 @@
+// =============================== aeronave.prisma =======================
+// Modelo da entidade Aeronave
+// ======================================================================
+
+model Aeronave {
+  id          Int      @id @default(autoincrement())
+  codigo      String   @unique
+  modelo      String
+  tipo        TipoAeronave
+  capacidade  Int
+  alcance     Int
+  cliente     String
+  dataEntrega DateTime
+
+  pecas       Peca[]
+  etapas      Etapa[]
+  testes      Teste[]
+}
+
+enum TipoAeronave {
+  COMERCIAL
+  MILITAR
+}

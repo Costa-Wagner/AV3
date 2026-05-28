@@ -1,0 +1,21 @@
+// =============================== funcionario.prisma ====================
+// Modelo da entidade Funcionario
+// ======================================================================
+
+model Funcionario {
+  id              Int             @id @default(autoincrement())
+  nome            String
+  telefone        String?
+  endereco        String?
+  username        String          @unique
+  senhaHash       String
+  nivelPermissao  NivelPermissao
+
+  etapas          Etapa[]
+}
+
+enum NivelPermissao {
+  OPERADOR
+  ENGENHEIRO
+  ADMINISTRADOR
+}

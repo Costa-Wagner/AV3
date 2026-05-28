@@ -1,0 +1,23 @@
+// =============================== teste.prisma ==========================
+// Modelo da entidade Teste
+// ======================================================================
+
+model Teste {
+  id             Int           @id @default(autoincrement())
+  tipo           TipoTeste
+  resultado      ResultadoTeste
+  data           DateTime      @default(now())
+  codigoAeronave String
+  aeronave       Aeronave      @relation(fields: [codigoAeronave], references: [codigo])
+}
+
+enum TipoTeste {
+  ELETRICO
+  HIDRAULICO
+  AERODINAMICO
+}
+
+enum ResultadoTeste {
+  APROVADO
+  REPROVADO
+}
