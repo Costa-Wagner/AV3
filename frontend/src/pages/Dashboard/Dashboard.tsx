@@ -10,8 +10,7 @@ import type { Aeronave, Funcionario } from '../../types'
 
 export default function Dashboard() {
   const navigate = useNavigate()
-  const { isAdmin } = useApp()
-
+  const { isAdmin, usuarioLogado } = useApp()
   const [aeronaves, setAeronaves] = useState<Aeronave[]>([])
   const [funcionarios, setFuncionarios] = useState<Funcionario[]>([])
 
@@ -32,6 +31,23 @@ export default function Dashboard() {
     <div>
       <Navbar />
       <div className={styles.pagina}>
+
+        {/* ─── Boas-vindas ─────────────────────────────────────────── */}
+      <div className={styles.boasVindas}>
+        <div>
+          <h1 className={styles.boasVindasTitulo}>
+            Bem-vindo, {usuarioLogado?.nome}
+          </h1>
+          <p className={styles.boasVindasData}>
+            {new Date().toLocaleDateString('pt-BR', {
+              weekday: 'long',
+              day: '2-digit',
+              month: 'long',
+              year: 'numeric',
+            })}
+          </p>
+        </div>
+      </div>
 
         <section className={styles.secao}>
           <h2 className={styles.tituloSecao}>Aeronaves</h2>

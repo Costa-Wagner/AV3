@@ -1,43 +1,355 @@
 /* =========================== Login.module.css ============================ */
 
 .container {
+  position: fixed;
+  inset: 0;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  background-color: #0d1b2e;
+  align-items: stretch;
+  /* background-image injetado via style inline no TSX (import do Vite) */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
 }
 
-.card {
-  background-color: #ffffff;
-  padding: 32px;
-  border-radius: 8px;
-  width: 100%;
-  max-width: 360px;
+.container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(2, 10, 28, 0.30) 0%,
+    rgba(2, 10, 28, 0.10) 45%,
+    rgba(2, 10, 28, 0.55) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Lado esquerdo ── */
+.leftHalf {
+  position: relative;
+  z-index: 1;
+  width: 50%;
+  display: flex;
+  align-items: flex-start;
+  padding-left: 14.6%;
+  padding-top: 11vh;
+}
+
+.brandOverlay {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  align-items: center;
+  gap: 10px;
+  /* sombra para destacar sobre o fundo */
+  filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.6));
+}
+
+.logoLeft {
+  width: clamp(180px, 28vw, 340px);
+  object-fit: contain;
+}
+
+.taglineLeft {
+  font-size: clamp(8px, 1vw, 11px);
+  letter-spacing: 0.22em;
+  color: rgba(200, 225, 255, 0.75);
+  text-align: center;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-transform: uppercase;
+}
+
+/* ── Lado direito ── */
+.rightHalf {
+  position: relative;
+  z-index: 1;
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 40px;
+}
+
+/* ── Card ── */
+.card {
+  width: 100%;
+  max-width: 360px;
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 16px;
+  padding: 28px 30px 22px;
+  box-shadow:
+    0 8px 40px rgba(0, 30, 80, 0.32),
+    0 0 0 1px rgba(255, 255, 255, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Logo no card ── */
+.cardLogo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
 }
 
 .logo {
-  width: 120px;
-  margin: 0 auto;
+  width: 210px;
+  object-fit: contain;
 }
 
+.cardTagline {
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  color: #6B8BB5;
+  text-align: center;
+  margin: 0;
+}
+
+/* ── Ícone + brand no card ── */
+.cardIconWrap {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoIcon {
+  width: 80px;
+  object-fit: contain;
+}
+
+.cardBrandName {
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 4px 0 2px;
+}
+
+.brandAero { color: #0A1628; }
+.brandCode { color: #1E7AFF; }
+
+/* ── Divider ── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 10px 0 12px;
+  color: #a0b0cc;
+  font-size: 12px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 100, 255, 0.25), transparent);
+}
+
+/* ── Welcome ── */
+.welcome {
+  text-align: center;
+  margin-bottom: 14px;
+  width: 100%;
+}
+
+.welcome h2 {
+  font-size: 19px;
+  font-weight: 700;
+  color: #0A1628;
+  margin: 0 0 10px;
+  font-family: Arial, sans-serif;
+}
+
+.welcome p {
+  font-size: 12px;
+  color: #6B8BB5;
+  margin: 0;
+}
+
+/* ── Campos ── */
 .campo {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
 .campo label {
-  font-size: 12px;
-  font-weight: bold;
-  color: #444;
+  font-size: 11px;
+  font-weight: 600;
+  color: #0A1628;
+  letter-spacing: 0.04em;
 }
 
+.inputWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 11px;
+  color: #6B8BB5;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.inputWrap input {
+  width: 100% !important;
+  padding: 9px 38px 9px 36px !important;
+  font-size: 13px !important;
+  font-family: Arial, sans-serif !important;
+  background: #ffffff !important;
+  border: 1.5px solid #C5D8F0 !important;
+  border-radius: 8px !important;
+  color: #0A1628 !important;
+  outline: none !important;
+  transition: border-color 0.2s, box-shadow 0.2s !important;
+  box-sizing: border-box !important;
+}
+
+.inputWrap input::placeholder { color: #9FB8D8; }
+
+.inputWrap input:focus {
+  border-color: #1E7AFF !important;
+  box-shadow: 0 0 0 3px rgba(30, 122, 255, 0.10) !important;
+}
+
+.eyeBtn {
+  position: absolute;
+  right: 10px;
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  cursor: pointer;
+  color: #6B8BB5;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+
+.eyeBtn:hover { color: #1E7AFF; }
+
+/* ── Row ── */
+.rowOptions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #4A6080;
+}
+
+.remember input[type='checkbox'] {
+  width: 14px !important;
+  height: 14px !important;
+  padding: 0 !important;
+  accent-color: #1E7AFF;
+  cursor: pointer;
+  border: none !important;
+}
+
+.forgot {
+  font-size: 12px;
+  color: #1E7AFF;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.forgot:hover { text-decoration: underline; }
+
+/* ── Erro ── */
 .erro {
-  color: #cc0000;
-  font-size: 13px;
+  width: 100%;
+  font-size: 12px;
+  color: #c0392b;
+  background: #fdf0ee;
+  border: 1px solid #f5c6c0;
+  border-radius: 6px;
+  padding: 7px 10px;
+  margin-bottom: 8px;
   text-align: center;
+}
+
+/* ── Botão ── */
+.btnLogin {
+  width: 100% !important;
+  padding: 11px 18px !important;
+  background: linear-gradient(90deg, #1E7AFF, #0040CC) !important;
+  color: #ffffff !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  border: none !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  letter-spacing: 0.03em !important;
+  position: relative !important;
+  transition: opacity 0.2s, transform 0.1s !important;
+  box-shadow: 0 4px 16px rgba(30, 122, 255, 0.38) !important;
+}
+
+.btnLogin:hover:not(:disabled) { opacity: 0.9 !important; }
+.btnLogin:active:not(:disabled) { transform: scale(0.98) !important; }
+.btnLogin:disabled { opacity: 0.6 !important; cursor: not-allowed !important; }
+
+.btnArrow {
+  position: absolute;
+  right: 16px;
+  font-size: 18px;
+  opacity: 0.75;
+  font-weight: 300;
+}
+
+/* ── Footer ── */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 10px;
+  color: rgba(200, 220, 255, 0.60);
+  padding: 8px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ── Responsivo ── */
+@media (max-width: 768px) {
+  .leftHalf { display: none; }
+
+  .rightHalf {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .container::before {
+    background: rgba(2, 10, 28, 0.65);
+  }
 }

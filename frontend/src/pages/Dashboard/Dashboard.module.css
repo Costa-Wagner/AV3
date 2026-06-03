@@ -6,6 +6,29 @@
   background-color: #f0f4f8;
 }
 
+.boasVindas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #d0dce8;
+}
+
+.boasVindasTitulo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0d1b2e;
+  margin: 0 0 4px;
+}
+
+.boasVindasData {
+  font-size: 13px;
+  color: #7aafd4;
+  margin: 0;
+  text-transform: capitalize;
+}
+
 .secao {
   margin-bottom: 32px;
 }

@@ -3,7 +3,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useApp } from '../../src/context/AppContext'
 import styles from './Navbar.module.css'
-import logo from '../../src/assets/Logo.png'
+import logo from '../../src/assets/Logo_nome.png'
 
 export default function Navbar() {
   const navigate = useNavigate()
@@ -24,10 +24,10 @@ export default function Navbar() {
       />
 
       <div className={styles.links}>
-        <button onClick={() => navigate('/dashboard')}>Dashboard</button>
-        <button onClick={() => navigate('/aeronaves')}>Aeronaves</button>
+        <button onClick={() => navigate('/dashboard')}>DASHBOARD</button>
+        <button onClick={() => navigate('/aeronaves')}>AERONAVES</button>
         {isAdmin() && (
-          <button onClick={() => navigate('/funcionarios')}>Funcionários</button>
+          <button onClick={() => navigate('/funcionarios')}>FUNCIONÁRIOS</button>
         )}
       </div>
 
