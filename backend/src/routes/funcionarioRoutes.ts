@@ -3,7 +3,7 @@
 // ======================================================================
 
 import { Router } from 'express'
-import { setup, login, listar, criar, editar, excluir } from '../controllers/funcionarioController'
+import { setup, login, listar, criar, editar, excluir, setupStatus } from '../controllers/funcionarioController'
 import { autenticar, exigirAdmin } from '../middlewares/auth'
 
 const router = Router()
@@ -11,6 +11,7 @@ const router = Router()
 // ─── Públicas ───────────────────────────────────────────────────────────
 router.post('/setup', setup)
 router.post('/login', login)
+router.get('/setup-status', setupStatus)
 
 // ─── Protegidas ─────────────────────────────────────────────────────────
 router.get('/', autenticar, exigirAdmin, listar)

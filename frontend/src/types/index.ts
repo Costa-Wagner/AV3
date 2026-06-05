@@ -8,6 +8,10 @@ export type TipoAeronave = typeof TipoAeronave[keyof typeof TipoAeronave];
 export const TipoPeca = { NACIONAL: "NACIONAL", IMPORTADA: "IMPORTADA" } as const;
 export type TipoPeca = typeof TipoPeca[keyof typeof TipoPeca];
 
+export const SubtipoAeronave = { AVIAO_LINHA: "AVIAO_LINHA", JATO_CORPORATIVO: "JATO_CORPORATIVO",
+  AVIAO_COMBATE: "AVIAO_COMBATE", CARGUEIRO_MILITAR: "CARGUEIRO_MILITAR",} as const;
+export type SubtipoAeronave = typeof SubtipoAeronave[keyof typeof SubtipoAeronave];
+
 export const StatusPeca = { EM_PRODUCAO: "EM_PRODUCAO", EM_TRANSPORTE: "EM_TRANSPORTE", PRONTA: "PRONTA" } as const;
 export type StatusPeca = typeof StatusPeca[keyof typeof StatusPeca];
 
@@ -66,8 +70,10 @@ export interface Aeronave {
   codigo: string;
   modelo: string;
   tipo: TipoAeronave;
+  subtipo?: SubtipoAeronave;
   capacidade: number;
   alcance: number;
   cliente: string;
   dataEntrega: string;
+  
 }

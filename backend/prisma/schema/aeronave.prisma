@@ -7,6 +7,7 @@ model Aeronave {
   codigo      String   @unique
   modelo      String
   tipo        TipoAeronave
+  subtipo     SubtipoAeronave?
   capacidade  Int
   alcance     Int
   cliente     String
@@ -20,4 +21,11 @@ model Aeronave {
 enum TipoAeronave {
   COMERCIAL
   MILITAR
+}
+
+enum SubtipoAeronave {
+  AVIAO_LINHA
+  JATO_CORPORATIVO
+  AVIAO_COMBATE
+  CARGUEIRO_MILITAR
 }

@@ -3,9 +3,10 @@
 // Gerencia: usuário logado e token JWT
 // =========================================================================
 
-import { createContext, useContext, useState } from 'react'
+import { createContext, useContext, useState, useEffect } from 'react'
 import type { ReactNode } from 'react'
 import type { Funcionario } from '../types'
+import api from '../services/api'
 
 // ─── Tipos do contexto ────────────────────────────────────────────────────
 
@@ -28,14 +29,32 @@ const AppContext = createContext<AppContextType | null>(null)
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [usuarioLogado, setUsuarioLogado] = useState<Funcionario | null>(null)
-  const [token, setToken] = useState<string | null>(
+  const [token, setTokenState] = useState<string | null>(
     localStorage.getItem('token')
   )
+
+  // ─── Sincroniza header do axios com o token ──────────────
+  useEffect(() => {
+    if (token) {
+      api.defaults.headers.common['Authorization'] = `Bearer ${token}`
+    } else {
+      delete api.defaults.headers.common['Authorization']
+    }
+  }, [token])
+
+  // ─── setToken: sincroniza estado React + localStorage ────────────────
+  function setToken(t: string | null) {
+    if (t) {
+      localStorage.setItem('token', t)
+    } else {
+      localStorage.removeItem('token')
+    }
+    setTokenState(t)
+  }
 
   function logout() {
     setUsuarioLogado(null)
     setToken(null)
-    localStorage.removeItem('token')
   }
 
   function isAdmin() {

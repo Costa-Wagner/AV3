@@ -1,7 +1,6 @@
 // ========================= FuncionarioForm.tsx ===========================
 
 import { useState } from 'react'
-import { useApp } from '../../context/AppContext'
 import type { Funcionario } from '../../types'
 import { NivelPermissao } from '../../types'
 import styles from './FuncionarioForm.module.css'
@@ -10,9 +9,10 @@ import api from '../../services/api'
 interface FuncionarioFormProps {
   funcionario: Funcionario | null
   onFechar: () => void
+  onSucesso: () => void
 }
 
-export default function FuncionarioForm({ funcionario, onFechar }: FuncionarioFormProps) {
+export default function FuncionarioForm({ funcionario, onFechar, onSucesso }: FuncionarioFormProps) {
   const [nome, setNome] = useState(funcionario?.nome ?? '')
   const [username, setUsername] = useState(funcionario?.username ?? '')
   const [senha, setSenha] = useState('')
@@ -40,6 +40,7 @@ export default function FuncionarioForm({ funcionario, onFechar }: FuncionarioFo
         await api.post('/funcionarios', body)
       }
 
+      onSucesso()
       onFechar()
     } catch (e: any) {
       setErro(e.response?.data?.erro ?? 'Erro ao salvar funcionário.')
@@ -49,8 +50,8 @@ export default function FuncionarioForm({ funcionario, onFechar }: FuncionarioFo
   }
 
   return (
-    <div className={styles.overlay}>
-      <div className={styles.modal}>
+    <div className={styles.overlay} onClick={onFechar}>
+      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
         <h3 className={styles.titulo}>
           {funcionario ? 'Editar Funcionário' : 'Novo Funcionário'}
         </h3>

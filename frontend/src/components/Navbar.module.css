@@ -7,6 +7,10 @@
   padding: 8px 45px;
   background-color: #0d1b2e;
   border-bottom: 1px solid #1e3a5f;
+  font-family: 'Rajdhani', sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .logo {
@@ -20,20 +24,43 @@
   flex: 1;
 }
 
-.links button {
+.linkBtn {
   background: none;
   border: none;
-  color: #ffffff;
+  color: rgba(255, 255, 255, 0.6);
   font-size: 14px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   padding: 6px 12px;
   border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+  position: relative;
 }
 
-.links button:hover {
+.linkBtn:hover {
   background-color: #1e3a5f;
+  color: #ffffff;
+}
+
+.linkBtn.ativo {
+  color: #4db8ff;
+}
+
+.linkBtn.ativo::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  background: linear-gradient(90deg, #1a6fd4, #4db8ff);
+  border-radius: 2px 2px 0 0;
 }
 
 .usuario {
+  font-family: 'Rajdhani', sans-serif;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -59,4 +86,109 @@
 
 .usuario button:hover {
   background-color: #1e3a5f;
+}
+
+/* ── Hamburguer (oculto no desktop) ── */
+.hamburguer {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: 1px solid rgba(77, 184, 255, 0.2);
+  border-radius: 6px;
+  padding: 7px 9px;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.barra {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #4db8ff;
+  border-radius: 2px;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+/* Animação X ao abrir */
+.barraAberta1 { transform: translateY(7px) rotate(45deg); }
+.barraAberta2 { opacity: 0; }
+.barraAberta3 { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── Menu mobile dropdown ── */
+.menuMobile {
+  display: flex;
+  flex-direction: column;
+  background-color: #0d1b2e;
+  border-bottom: 1px solid #1e3a5f;
+  padding: 8px 16px 16px;
+  gap: 4px;
+  position: sticky;
+  top: 57px;
+  z-index: 99;
+  animation: menuDescer 0.2s ease;
+}
+
+@keyframes menuDescer {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.menuMobile .linkBtn,
+.menuMobile button[class*="linkBtn"] {
+  text-align: left;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+.menuMobileUsuario {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(77, 184, 255, 0.1);
+  font-family: 'Rajdhani', sans-serif;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.menuMobileUsuario small {
+  font-size: 11px;
+  color: #7aafd4;
+}
+
+.menuMobileUsuario button {
+  background: none;
+  border: 1px solid #7aafd4;
+  color: #7aafd4;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  width: fit-content;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.menuMobileUsuario button:hover {
+  background-color: #1e3a5f;
+}
+
+/* ── Breakpoints ── */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 8px 16px;
+  }
+
+  /* Esconde links e usuário no desktop */
+  .links,
+  .usuario {
+    display: none;
+  }
+
+  /* Mostra hamburguer */
+  .hamburguer {
+    display: flex;
+  }
 }

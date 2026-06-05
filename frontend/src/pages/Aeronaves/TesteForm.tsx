@@ -29,8 +29,8 @@ export default function TesteForm({ codigoAeronave, onFechar }: TesteFormProps) 
   }
 
   return (
-    <div className={styles.overlay}>
-      <div className={styles.modal}>
+    <div className={styles.overlay} onClick={onFechar}>
+      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
         <h3 className={styles.titulo}>Novo Teste</h3>
 
         <div className={styles.campo}>

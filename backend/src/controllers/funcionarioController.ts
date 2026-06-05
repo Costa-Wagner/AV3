@@ -146,3 +146,10 @@ export async function excluir(req: Request, res: Response) {
   await prisma.funcionario.delete({ where: { id } })
   res.status(204).send()
 }
+
+// ─── Setup Status ───────────────────────────────────────────────────────
+
+export async function setupStatus(req: Request, res: Response) {
+  const total = await prisma.funcionario.count()
+  res.json({ setupFeito: total > 0 })
+}

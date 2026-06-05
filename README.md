@@ -18,7 +18,8 @@ A **Aerocode** simula o ambiente de uma empresa aeronáutica — inspirada em ca
 AV3/
 ├── backend/
 │   ├── prisma/
-│   │   └── schema/          # modelos Prisma por entidade
+│   │   ├── schema/          # modelos Prisma por entidade
+│   │   └── seed.ts          # seed de dados para demonstração
 │   ├── scripts/
 │   │   └── loadTest.ts      # script de teste de carga
 │   ├── src/
@@ -29,20 +30,23 @@ AV3/
 │   │   │   ├── auth.ts      # autenticação JWT e controle de permissão
 │   │   │   └── metrics.ts   # coleta de métricas de performance
 │   │   └── routes/          # rotas da API REST
+│   ├── prisma.config.ts     # configuração do Prisma ORM
 │   ├── .env                 # variáveis de ambiente
 │   └── package.json
 ├── frontend/
 │   └── src/
 │       ├── assets/          # logo e imagens
 │       ├── components/
-│       │   └── Navbar/      # barra de navegação
+│       │   ├── Navbar/      # barra de navegação com rota ativa
+│       │   ├── ConfirmModal/ # modal de confirmação reutilizável
+│       │   └── Toast/       # notificações de feedback
 │       ├── context/
 │       │   └── AppContext.tsx  # estado global (usuário e token JWT)
 │       ├── pages/
-│       │   ├── Setup/         # primeiro acesso
+│       │   ├── Setup/         # primeiro acesso (banco vazio)
 │       │   ├── Login/         # autenticação
-│       │   ├── Dashboard/     # painel principal
-│       │   ├── Aeronaves/     # gestão de aeronaves, peças, etapas, testes e relatório
+│       │   ├── Dashboard/     # painel principal com métricas por subtipo
+│       │   ├── Aeronaves/     # gestão de aeronaves, peças, etapas, testes e relatório PDF
 │       │   └── Funcionarios/  # gestão de funcionários
 │       ├── services/
 │       │   └── api.ts         # configuração axios + interceptor JWT
@@ -64,11 +68,11 @@ AV3/
 ## 🖥 Fluxo de navegação
 
 ```bash
-Setup Inicial (primeiro acesso)
+Setup Inicial (somente com banco vazio — primeiro acesso sem seed)
      ↓
 Tela de Login
      ↓
-Dashboard (métricas gerais)
+Dashboard (métricas gerais por subtipo de aeronave)
      ↓
 ├── Gerenciar AERONAVES
 │     ├── LISTAR aeronaves
@@ -79,10 +83,10 @@ Dashboard (métricas gerais)
 │           ├── Aba PEÇAS           → adicionar / editar
 │           ├── Aba ETAPAS          → adicionar / editar (Engenheiro+)
 │           ├── Aba TESTES          → adicionar (Engenheiro+)
-│           └── Aba RELATÓRIO       → visualizar (Engenheiro+)
+│           └── Aba RELATÓRIO       → visualizar + exportar PDF (Engenheiro+)
 │
 └── Gerenciar FUNCIONÁRIOS          (Admin)
-      ├── LISTAR funcionários
+      ├── LISTAR funcionários (com filtro por nível e busca)
       ├── CADASTRAR funcionário
       ├── EDITAR funcionário
       └── EXCLUIR funcionário
@@ -101,7 +105,7 @@ Dashboard (métricas gerais)
 | Adicionar etapa             |    -     |     X      |       X       |
 | Editar etapa                |    -     |     X      |       X       |
 | Adicionar teste             |    -     |     X      |       X       |
-| Gerar relatório             |    -     |     X      |       X       |
+| Gerar relatório PDF         |    -     |     X      |       X       |
 | Cadastrar/Editar aeronave   |    -     |     -      |       X       |
 | Excluir aeronave            |    -     |     -      |       X       |
 | Gerenciar funcionários      |    -     |     -      |       X       |
@@ -116,16 +120,16 @@ Dashboard (métricas gerais)
 - Testes do mesmo tipo são numerados sequencialmente (Teste 1 — ELÉTRICO, Teste 2 — ELÉTRICO...)
 - Testes ordenados cronologicamente por data
 - Username de funcionário único
-- Setup inicial executado apenas uma vez na primeira execução
+- Setup inicial executado apenas uma vez (somente se o banco estiver vazio)
 - Todas as regras de negócio validadas no back-end
 
 ---
 
 ## 🎯 Conceitos aplicados
 
-- React 18 com Hooks (useState, useContext, useEffect)
+- React 18 com Hooks (useState, useContext, useEffect, useRef)
 - TypeScript com tipagem estática (front e back)
-- React Router DOM para navegação
+- React Router DOM para navegação com rota ativa destacada no Navbar
 - CSS Modules para estilização isolada por componente
 - Context API para gerenciamento de estado global
 - Node.js + Express para API REST
@@ -134,6 +138,8 @@ Dashboard (métricas gerais)
 - Controle de acesso por nível de permissão (front e back)
 - Enums como const (compatível com erasableSyntaxOnly)
 - Middleware de métricas com process.hrtime.bigint()
+- Geração de PDF no frontend com jsPDF + jspdf-autotable
+- Seed de dados com Prisma para demonstração
 
 ---
 

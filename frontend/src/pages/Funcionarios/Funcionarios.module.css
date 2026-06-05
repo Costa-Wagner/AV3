@@ -1,84 +1,345 @@
 /* ====================== Funcionarios.module.css ========================== */
 
 .pagina {
-  padding: 24px 48px;
+  padding: 32px 48px;
   min-height: calc(100vh - 57px);
-  background-color: #f0f4f8;
+  background-color: #0a0f1e;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(26, 111, 212, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 100%, rgba(77, 184, 255, 0.05) 0%, transparent 50%);
+  font-family: 'Rajdhani', sans-serif;
 }
 
+/* ── Header ── */
 .header {
   display: flex;
   align-items: center;
   gap: 24px;
-  margin-bottom: 24px;
+  margin-bottom: 32px;
   flex-wrap: wrap;
 }
 
 .titulo {
-  font-size: 20px;
-  font-weight: bold;
-  color: #0d1b2e;
+  font-size: 22px;
+  font-weight: 700;
+  color: #e8f4ff;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   white-space: nowrap;
+  position: relative;
 }
 
+.titulo::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: linear-gradient(90deg, #4db8ff, transparent);
+  margin-top: 4px;
+}
+
+/* ── Métricas ── */
 .metricas {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   flex: 1;
 }
 
+.card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(77, 184, 255, 0.15);
+  border-radius: 8px;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 90px;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.card:hover {
+  border-color: rgba(77, 184, 255, 0.35);
+  background: rgba(77, 184, 255, 0.06);
+}
+
+.valor {
+  font-size: 26px;
+  font-weight: 700;
+  color: #4db8ff;
+  line-height: 1;
+  font-family: 'Rajdhani', sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.rotulo {
+  font-size: 11px;
+  color: rgba(77, 184, 255, 0.5);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ── Ações do topo ── */
 .acoesTopo {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   align-items: center;
 }
 
+.filtro {
+  padding: 9px 14px 9px 38px;
+  border: 1px solid rgba(77, 184, 255, 0.2);
+  border-radius: 6px;
+  font-size: 13px;
+  color: #c8dff0;
+  background: rgba(255, 255, 255, 0.04);
+  outline: none;
+  width: 280px;
+  transition: border-color 0.2s, background 0.2s;
+  font-family: 'Rajdhani', sans-serif;
+  position: relative;
+}
+
+.filtro::placeholder {
+  color: rgba(200, 223, 240, 0.3);
+}
+
+.filtro:focus {
+  border-color: rgba(77, 184, 255, 0.5);
+  background: rgba(77, 184, 255, 0.06);
+}
+
+.filtroWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.filtroIcon {
+  position: absolute;
+  left: 12px;
+  color: rgba(77, 184, 255, 0.4);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
 .btnNovo {
-  background-color: #1a6fd4;
-  color: #ffffff;
+  background: linear-gradient(135deg, #1a6fd4, #4db8ff);
+  color: #fff;
   border: none;
-  padding: 8px 16px;
-  border-radius: 4px;
+  padding: 9px 18px;
+  border-radius: 6px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  font-family: 'Rajdhani', sans-serif;
+  transition: opacity 0.2s, transform 0.1s;
+  white-space: nowrap;
 }
 
 .btnNovo:hover {
-  background-color: #4db8ff;
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.btnNovo:active {
+  transform: translateY(0);
+}
+
+/* ── Filtros rápidos de nível ── */
+
+.filtrosNivel {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.headerDireita {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btnFiltroNivel {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  font-family: 'Rajdhani', sans-serif;
+  transition: opacity 0.15s, transform 0.1s, box-shadow 0.15s;
+  opacity: 0.55;
+}
+
+.btnFiltroNivel:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.btnFiltroAtivo {
+  opacity: 1 !important;
+  box-shadow: 0 0 10px rgba(77, 184, 255, 0.25);
+}
+
+/* Todos */
+.btnFiltroTodos {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #c8dff0;
+}
+
+/* ADM — azul */
+.btnFiltroAdm {
+  background: rgba(77, 184, 255, 0.12);
+  border: 1px solid rgba(77, 184, 255, 0.3);
+  color: #7dd3fc;
+}
+
+/* ENG — verde */
+.btnFiltroEng {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #34d399;
+}
+
+/* OPE — amarelo */
+.btnFiltroOpe {
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  color: #fbbf24;
+}
+
+/* ── Tabela ── */
+.tabelaWrap {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(77, 184, 255, 0.12);
+  border-radius: 10px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
 }
 
 .tabela {
   width: 100%;
   border-collapse: collapse;
-  background-color: #ffffff;
-  border-radius: 6px;
-  overflow: hidden;
-  border: 1px solid #d0dce8;
 }
 
 .tabela th {
-  background-color: #0d1b2e;
-  color: #ffffff;
-  padding: 12px 16px;
+  background: rgba(26, 111, 212, 0.12);
+  color: rgba(77, 184, 255, 0.7);
+  padding: 13px 18px;
   text-align: left;
-  font-size: 13px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(77, 184, 255, 0.1);
+  font-family: 'Rajdhani', sans-serif;
 }
 
 .tabela td {
-  padding: 12px 16px;
-  font-size: 13px;
-  color: #0d1b2e;
-  border-bottom: 1px solid #d0dce8;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: #c8dff0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  font-family: 'Rajdhani', sans-serif;
+  vertical-align: middle;
 }
 
 .tabela tr:last-child td {
   border-bottom: none;
 }
 
-.tabela tr:hover td {
-  background-color: #f0f4f8;
+.tabela tbody tr {
+  transition: background 0.15s;
 }
 
+.tabela tbody tr:hover td {
+  background: rgba(77, 184, 255, 0.04);
+}
+
+/* ── Avatar ── */
+.avatarCell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(26, 111, 212, 0.25);
+  border: 1px solid rgba(77, 184, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #4db8ff;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.avatarAdmin {
+  background: rgba(77, 184, 255, 0.18);
+  border-color: rgba(77, 184, 255, 0.5);
+  color: #7dd3fc;
+}
+
+.avatarEngenheiro {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #34d399;
+}
+
+.avatarOperador {
+  background: rgba(251, 191, 36, 0.12);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: #fbbf24;
+}
+
+.nomeFuncionario {
+  font-weight: 600;
+  color: #e8f4ff;
+  font-size: 14px;
+}
+
+/* ── Nível badges ── */
+.nivel {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: 'Rajdhani', sans-serif;
+  display: inline-block;
+}
+
+.nivelADMINISTRADOR {
+  background: rgba(77, 184, 255, 0.12);
+  color: #7dd3fc;
+  border: 1px solid rgba(77, 184, 255, 0.3);
+}
+
+.nivelENGENHEIRO {
+  background: rgba(16, 185, 129, 0.1);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.nivelOPERADOR {
+  background: rgba(251, 191, 36, 0.1);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+/* ── Ações ── */
 .acoes {
   display: flex;
   gap: 8px;
@@ -86,97 +347,267 @@
 
 .btnEditar {
   background: none;
-  border: 1px solid #1a6fd4;
-  color: #1a6fd4;
-  padding: 4px 10px;
-  border-radius: 4px;
+  border: 1px solid rgba(77, 184, 255, 0.3);
+  color: #4db8ff;
+  padding: 5px 12px;
+  border-radius: 5px;
   cursor: pointer;
   font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-family: 'Rajdhani', sans-serif;
+  transition: background 0.15s, border-color 0.15s;
 }
 
 .btnEditar:hover {
-  background-color: #1a6fd4;
-  color: #ffffff;
+  background: rgba(77, 184, 255, 0.12);
+  border-color: rgba(77, 184, 255, 0.6);
 }
 
 .btnExcluir {
   background: none;
-  border: 1px solid #e74c3c;
-  color: #e74c3c;
-  padding: 4px 10px;
-  border-radius: 4px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+  padding: 5px 12px;
+  border-radius: 5px;
   cursor: pointer;
   font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-family: 'Rajdhani', sans-serif;
+  transition: background 0.15s, border-color 0.15s;
 }
 
 .btnExcluir:hover {
-  background-color: #e74c3c;
-  color: #ffffff;
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.6);
 }
 
-.nivel {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 10px;
-  font-weight: bold;
+/* ── Empty state ── */
+.empty {
+  text-align: center;
+  padding: 48px 0;
+  color: rgba(200, 223, 240, 0.3);
+  font-size: 14px;
+  letter-spacing: 0.05em;
 }
 
-.nivelADMINISTRADOR {
-  background-color: #dbeafe;
-  color: #1a6fd4;
+/* ── Drawer lateral ── */
+
+.row {
+  cursor: pointer;
+  transition: background 0.15s;
 }
 
-.nivelENGENHEIRO {
-  background-color: #d1fae5;
-  color: #065f46;
+.rowAtiva td {
+  background: rgba(77, 184, 255, 0.06) !important;
 }
 
-.nivelOPERADOR {
-  background-color: #fef3c7;
-  color: #92400e;
-}
-
-.cards {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 24px;
-}
-
-.card {
-  background-color: #ffffff;
-  border: 1px solid #d0dce8;
-  border-radius: 6px;
-  padding: 16px 24px;
+.drawer {
+  position: fixed;
+  top: 57px; /* altura da Navbar */
+  right: 0;
+  width: 280px;
+  height: calc(100vh - 57px);
+  background: #0d1628;
+  border-left: 1px solid rgba(77, 184, 255, 0.18);
+  padding: 24px 20px;
   display: flex;
   flex-direction: column;
+  gap: 0;
+  z-index: 50;
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.4);
+  animation: drawerEntrar 0.22s ease;
+}
+
+@keyframes drawerEntrar {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+.drawerHeader {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 4px;
-  min-width: 90px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(77, 184, 255, 0.12);
 }
 
-.valor {
-  font-size: 24px;
-  font-weight: bold;
-  color: #1a6fd4;
+.drawerTitulo {
+  font-size: 15px;
+  font-weight: 700;
+  color: #e8f4ff;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-family: 'Rajdhani', sans-serif;
 }
 
-.rotulo {
-  font-size: 12px;
-  color: #7aafd4;
-}
-
-.filtro {
-  padding: 8px 12px;
-  border: 1px solid #d0dce8;
+.drawerFechar {
+  background: none;
+  border: 1px solid rgba(77, 184, 255, 0.2);
+  color: rgba(77, 184, 255, 0.6);
+  width: 26px;
+  height: 26px;
   border-radius: 4px;
-  font-size: 14px;
-  color: #0d1b2e;
-  background-color: #f0f4f8;
-  outline: none;
-  width: 300px;
+  cursor: pointer;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
 }
 
-.filtro:focus {
-  border-color: #4db8ff;
+.drawerFechar:hover {
+  background: rgba(77, 184, 255, 0.1);
+  color: #4db8ff;
+}
+
+.drawerSecao {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.drawerLabel {
+  font-size: 10px;
+  color: rgba(77, 184, 255, 0.5);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+}
+
+.drawerValor {
+  font-size: 14px;
+  color: #c8dff0;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.drawerAcoes {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.drawerBtnEditar {
+  width: 100%;
+  background: linear-gradient(135deg, #1a6fd4, #4db8ff);
+  color: #fff;
+  border: none;
+  padding: 9px 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  font-family: 'Rajdhani', sans-serif;
+  transition: opacity 0.2s;
+}
+
+.drawerBtnEditar:hover {
+  opacity: 0.85;
+}
+
+.row {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.rowAtiva td {
+  background: rgba(77, 184, 255, 0.06) !important;
+}
+
+/* ── Responsividade ── */
+
+/* Tablet (≤ 1024px): drawer empurra o conteúdo, tabela começa a comprimir */
+@media (max-width: 1024px) {
+  .pagina {
+    padding: 24px 24px;
+  }
+
+  .filtro {
+    width: 200px;
+  }
+
+  /* Tabela: esconde coluna Telefone */
+  .tabela th:nth-child(3),
+  .tabela td:nth-child(3) {
+    display: none;
+  }
+}
+
+/* Mobile (≤ 768px): layout empilhado, drawer ocupa tela toda */
+@media (max-width: 768px) {
+  .pagina {
+    padding: 16px;
+  }
+
+  /* Header empilha verticalmente */
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  /* Métricas ocupam linha inteira */
+  .metricas {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .card {
+    flex: 1;
+    min-width: unset;
+    padding: 10px 8px;
+  }
+
+  .valor {
+    font-size: 20px;
+  }
+
+  /* Busca + botão ocupam linha inteira */
+  .acoesTopo {
+    width: 100%;
+    flex-direction: row;
+  }
+
+  .filtroWrap {
+    flex: 1;
+  }
+
+  .filtro {
+    width: 100%;
+  }
+
+  /* Tabela: esconde Telefone e Nível, mantém Nome, Usuário e Ações */
+  .tabela th:nth-child(3),
+  .tabela td:nth-child(3),
+  .tabela th:nth-child(4),
+  .tabela td:nth-child(4) {
+    display: none;
+  }
+
+  /* Drawer menor no mobile — não ocupa tela toda */
+  .drawer {
+    width: 85%;
+    max-width: 320px;
+    top: 57px;
+  }
+}
+
+/* Mobile pequeno (≤ 480px) */
+@media (max-width: 480px) {
+  /* Esconde também Usuário, deixa só Nome e Ações */
+  .tabela th:nth-child(2),
+  .tabela td:nth-child(2) {
+    display: none;
+  }
+
+  .btnNovo {
+    font-size: 12px;
+    padding: 9px 12px;
+  }
 }

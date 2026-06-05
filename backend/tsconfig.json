@@ -11,6 +11,6 @@
     "resolveJsonModule": true,
     "types": ["node"]
   },
-  "include": ["src/**/*", "prisma.config.ts", "scripts/**/*"],
+  "include": ["src/**/*", "prisma.config.ts", "scripts/**/*", "prisma/**/*"],
   "exclude": ["node_modules", "dist"]
 }

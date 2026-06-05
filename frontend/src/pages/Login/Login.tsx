@@ -39,6 +39,9 @@ export default function Login() {
       localStorage.setItem('token', token)
       setToken(token)
       setUsuarioLogado(usuario)
+      localStorage.setItem('token', token)
+      setToken(token)
+      setUsuarioLogado(usuario)
       navigate('/dashboard')
     } catch (e: any) {
       setErro(e.response?.data?.erro ?? 'Erro ao fazer login.')

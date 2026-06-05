@@ -54,7 +54,7 @@ export async function buscar(req: Request, res: Response) {
 // ─── Criar ──────────────────────────────────────────────────────────────
 
 export async function criar(req: Request, res: Response) {
-  const { modelo, tipo, capacidade, alcance, cliente, dataEntrega } = req.body
+  const { modelo, tipo, subtipo, capacidade, alcance, cliente, dataEntrega } = req.body
 
   if (!modelo || !tipo || !capacidade || !alcance || !cliente || !dataEntrega) {
     res.status(400).json({ erro: 'Todos os campos são obrigatórios.' })
@@ -68,6 +68,7 @@ export async function criar(req: Request, res: Response) {
       codigo,
       modelo,
       tipo,
+      subtipo: subtipo || null,
       capacidade: Number(capacidade),
       alcance: Number(alcance),
       cliente,
@@ -81,7 +82,7 @@ export async function criar(req: Request, res: Response) {
 // ─── Editar ─────────────────────────────────────────────────────────────
 
 export async function editar(req: Request, res: Response) {
-  const { modelo, tipo, capacidade, alcance, cliente, dataEntrega } = req.body
+  const { modelo, tipo, subtipo, capacidade, alcance, cliente, dataEntrega } = req.body
   const codigo = String(req.params.codigo)
 
   const aeronave = await prisma.aeronave.update({
@@ -89,6 +90,7 @@ export async function editar(req: Request, res: Response) {
     data: {
       modelo,
       tipo,
+      subtipo: subtipo || null,
       capacidade: Number(capacidade),
       alcance: Number(alcance),
       cliente,

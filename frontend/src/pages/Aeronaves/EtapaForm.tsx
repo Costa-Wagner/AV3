@@ -59,8 +59,8 @@ export default function EtapaForm({ codigoAeronave, etapa, onFechar }: EtapaForm
   }
 
   return (
-    <div className={styles.overlay}>
-      <div className={styles.modal}>
+    <div className={styles.overlay} onClick={onFechar}>
+      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
         <h3 className={styles.titulo}>Nova Etapa</h3>
 
         <div className={styles.campo}>

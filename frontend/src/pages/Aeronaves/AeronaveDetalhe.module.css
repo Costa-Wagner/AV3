@@ -1,132 +1,184 @@
 /* ====================== AeronaveDetalhe.module.css ======================= */
 
 .pagina {
-  padding: 24px 48px;
+  padding: 32px 48px;
   min-height: calc(100vh - 57px);
-  background-color: #f0f4f8;
+  background-color: #0a0f1e;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(26, 111, 212, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 100%, rgba(77, 184, 255, 0.05) 0%, transparent 50%);
+  font-family: 'Rajdhani', sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
+
+/* ── Header ── */
 
 .header {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.headerTitulo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 160px;
 }
 
 .btnVoltar {
   background: none;
-  border: 1px solid #d0dce8;
-  color: #0d1b2e;
-  padding: 6px 12px;
-  border-radius: 4px;
+  border: 1px solid rgba(77, 184, 255, 0.25);
+  color: #7aafd4;
+  padding: 7px 14px;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 13px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  white-space: nowrap;
 }
 
 .btnVoltar:hover {
-  background-color: #d0dce8;
+  border-color: rgba(77, 184, 255, 0.5);
+  color: #4db8ff;
+  background: rgba(77, 184, 255, 0.06);
 }
 
 .titulo {
-  font-size: 20px;
-  font-weight: bold;
-  color: #0d1b2e;
+  font-size: 22px;
+  font-weight: 700;
+  color: #e8f4ff;
+  letter-spacing: 0.06em;
+  margin: 0;
 }
 
 .subtitulo {
-  font-size: 13px;
+  font-size: 12px;
   color: #7aafd4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
+/* ── Info bar ── */
+
 .info {
-  background-color: #ffffff;
-  border: 1px solid #d0dce8;
-  border-radius: 6px;
-  padding: 16px 24px;
   display: flex;
   gap: 32px;
   flex-wrap: wrap;
-  margin-bottom: 24px;
+  flex: 1;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(77, 184, 255, 0.25);
+  border-radius: 10px;
+  padding: 12px 24px;
+  backdrop-filter: blur(8px);
 }
 
 .infoItem {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .infoLabel {
-  font-size: 11px;
-  color: #7aafd4;
-  font-weight: bold;
+  font-size: 10px;
+  color: rgba(77, 184, 255, 0.5);
+  font-weight: 600;
   text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 .infoValor {
-  font-size: 14px;
-  color: #0d1b2e;
+  font-size: 15px;
+  color: #e8f4ff;
+  font-weight: 600;
+  font-family: 'Rajdhani', sans-serif;
 }
+
+/* ── Abas ── */
 
 .abas {
   display: flex;
   gap: 4px;
-  margin-bottom: 16px;
-  border-bottom: 2px solid #d0dce8;
+  border-bottom: 1px solid rgba(77, 184, 255, 0.12);
 }
 
 .aba {
   background: none;
   border: none;
   padding: 8px 20px;
-  font-size: 14px;
-  color: #7aafd4;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(200, 223, 240, 0.4);
   cursor: pointer;
   border-bottom: 2px solid transparent;
-  margin-bottom: -2px;
+  margin-bottom: -1px;
+  font-family: 'Rajdhani', sans-serif;
+  transition: color 0.15s;
 }
 
 .aba:hover {
-  color: #0d1b2e;
+  color: rgba(200, 223, 240, 0.8);
 }
 
 .abaAtiva {
-  color: #1a6fd4;
-  border-bottom: 2px solid #1a6fd4;
-  font-weight: bold;
+  color: #4db8ff;
+  border-bottom: 2px solid #4db8ff;
 }
 
+/* ── Conteúdo das abas ── */
+
 .conteudo {
-  background-color: #ffffff;
-  border: 1px solid #d0dce8;
-  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(77, 184, 255, 0.12);
+  border-radius: 10px;
   padding: 24px;
+  backdrop-filter: blur(8px);
 }
 
 .abaHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .abaHeader h3 {
   font-size: 16px;
-  color: #0d1b2e;
+  font-weight: 700;
+  color: #e8f4ff;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0;
 }
 
 .btnAdicionar {
-  background-color: #1a6fd4;
-  color: #ffffff;
+  background: linear-gradient(135deg, #1a6fd4, #4db8ff);
+  color: #fff;
   border: none;
-  padding: 6px 14px;
-  border-radius: 4px;
+  padding: 7px 16px;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-family: 'Rajdhani', sans-serif;
+  transition: opacity 0.2s, transform 0.1s;
 }
 
 .btnAdicionar:hover {
-  background-color: #4db8ff;
+  opacity: 0.88;
+  transform: translateY(-1px);
 }
+
+/* ── Tabela ── */
 
 .tabela {
   width: 100%;
@@ -134,76 +186,111 @@
 }
 
 .tabela th {
-  background-color: #f0f4f8;
-  color: #7aafd4;
-  padding: 10px 12px;
+  background: rgba(26, 111, 212, 0.1);
+  color: rgba(77, 184, 255, 0.7);
+  padding: 11px 16px;
   text-align: left;
-  font-size: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  border-bottom: 1px solid #d0dce8;
+  border-bottom: 1px solid rgba(77, 184, 255, 0.1);
+  font-family: 'Rajdhani', sans-serif;
 }
 
 .tabela td {
-  padding: 10px 12px;
-  font-size: 13px;
-  color: #0d1b2e;
-  border-bottom: 1px solid #d0dce8;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #c8dff0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  font-family: 'Rajdhani', sans-serif;
+  vertical-align: middle;
 }
 
 .tabela tr:last-child td {
   border-bottom: none;
 }
 
-.badge {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 10px;
-  font-weight: bold;
+.tabela tbody tr {
+  transition: background 0.15s;
 }
 
-.badgeAPROVADO { background-color: #d1fae5; color: #065f46; }
-.badgeREPROVADO { background-color: #fee2e2; color: #991b1b; }
-.badgePRONTA { background-color: #d1fae5; color: #065f46; }
-.badgeEM_PRODUCAO { background-color: #fef3c7; color: #92400e; }
-.badgeEM_TRANSPORTE { background-color: #dbeafe; color: #1a6fd4; }
-.badgePENDENTE { background-color: #fef3c7; color: #92400e; }
-.badgeANDAMENTO { background-color: #dbeafe; color: #1a6fd4; }
-.badgeCONCLUIDA { background-color: #d1fae5; color: #065f46; }
+.tabela tbody tr:hover td {
+  background: rgba(77, 184, 255, 0.04);
+}
+
+/* ── Badges ── */
+
+.badge {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: 'Rajdhani', sans-serif;
+  display: inline-block;
+}
+
+.badgeAPROVADO      { background: rgba(16, 185, 129, 0.12); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+.badgeREPROVADO     { background: rgba(239, 68, 68, 0.12);  color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+.badgePRONTA        { background: rgba(16, 185, 129, 0.12); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+.badgeEM_PRODUCAO   { background: rgba(251, 191, 36, 0.12); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3); }
+.badgeEM_TRANSPORTE { background: rgba(77, 184, 255, 0.12); color: #7dd3fc; border: 1px solid rgba(77, 184, 255, 0.3); }
+.badgePENDENTE      { background: rgba(251, 191, 36, 0.12); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3); }
+.badgeANDAMENTO     { background: rgba(77, 184, 255, 0.12); color: #7dd3fc; border: 1px solid rgba(77, 184, 255, 0.3); }
+.badgeCONCLUIDA     { background: rgba(16, 185, 129, 0.12); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+
+/* ── Relatório ── */
 
 .relatorio {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .relatorioSecao {
-  border-bottom: 1px solid #d0dce8;
-  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(77, 184, 255, 0.08);
+  padding-bottom: 20px;
+}
+
+.relatorioSecao:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
 .relatorioSecao h4 {
-  font-size: 13px;
-  color: #7aafd4;
+  font-size: 11px;
+  color: rgba(77, 184, 255, 0.5);
   text-transform: uppercase;
-  margin-bottom: 8px;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
 }
 
 .relatorioLinha {
   display: flex;
   gap: 8px;
   font-size: 14px;
-  color: #0d1b2e;
-  margin-bottom: 4px;
+  color: #c8dff0;
+  margin-bottom: 6px;
+  font-family: 'Rajdhani', sans-serif;
 }
 
 .relatorioLabel {
-  font-weight: bold;
+  font-weight: 700;
+  color: #7aafd4;
   min-width: 120px;
 }
 
+/* ── Empty state ── */
+
 .vazio {
-  color: #7aafd4;
-  font-size: 14px;
   text-align: center;
-  padding: 24px 0;
+  padding: 40px 0;
+  color: rgba(200, 223, 240, 0.3);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  font-family: 'Rajdhani', sans-serif;
 }

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import type { Aeronave } from '../../types'
-import { TipoAeronave } from '../../types'
+import { TipoAeronave, SubtipoAeronave } from '../../types'
 import styles from './AeronaveForm.module.css'
 import api from '../../services/api'
 
@@ -14,6 +14,20 @@ interface AeronaveFormProps {
 export default function AeronaveForm({ aeronave, onFechar }: AeronaveFormProps) {
   const [modelo, setModelo] = useState(aeronave?.modelo ?? '')
   const [tipo, setTipo] = useState<TipoAeronave>(aeronave?.tipo ?? TipoAeronave.COMERCIAL)
+  
+  const [subtipo, setSubtipo] = useState<SubtipoAeronave | ''>( aeronave?.subtipo ?? '')
+  
+  const subtiposComercial = [
+    { value: SubtipoAeronave.AVIAO_LINHA, label: 'Avião de Linha' },
+    { value: SubtipoAeronave.JATO_CORPORATIVO, label: 'Jato Corporativo' },
+  ]
+
+  const subtiposMilitar = [
+    { value: SubtipoAeronave.AVIAO_COMBATE, label: 'Avião de Combate' },
+    { value: SubtipoAeronave.CARGUEIRO_MILITAR, label: 'Cargueiro Militar' },
+  ]
+
+  const subtiposDisponiveis = tipo === TipoAeronave.COMERCIAL ? subtiposComercial : subtiposMilitar
   const [capacidade, setCapacidade] = useState(aeronave?.capacidade?.toString() ?? '')
   const [alcance, setAlcance] = useState(aeronave?.alcance?.toString() ?? '')
   const [cliente, setCliente] = useState(aeronave?.cliente ?? '')
@@ -22,6 +36,7 @@ export default function AeronaveForm({ aeronave, onFechar }: AeronaveFormProps) 
   )
   const [erro, setErro] = useState('')
   const [carregando, setCarregando] = useState(false)
+  
 
   async function handleSalvar() {
     if (!modelo || !cliente || !dataEntrega || !capacidade || !alcance) {
@@ -32,8 +47,8 @@ export default function AeronaveForm({ aeronave, onFechar }: AeronaveFormProps) 
     try {
       setCarregando(true)
 
-      const body = { modelo, tipo, capacidade, alcance, cliente, dataEntrega }
-
+      const body = { modelo, tipo, subtipo: subtipo || undefined, capacidade, alcance, cliente, dataEntrega }
+      
       if (aeronave) {
         await api.put(`/aeronaves/${aeronave.codigo}`, body)
       } else {
@@ -49,8 +64,8 @@ export default function AeronaveForm({ aeronave, onFechar }: AeronaveFormProps) 
   }
 
   return (
-    <div className={styles.overlay}>
-      <div className={styles.modal}>
+    <div className={styles.overlay} onClick={onFechar}>
+      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
         <h3 className={styles.titulo}>
           {aeronave ? 'Editar Aeronave' : 'Nova Aeronave'}
         </h3>
@@ -72,6 +87,17 @@ export default function AeronaveForm({ aeronave, onFechar }: AeronaveFormProps) 
             <option value={TipoAeronave.MILITAR}>Militar</option>
           </select>
         </div>
+
+        <div className={styles.campo}>
+          <label>Subtipo</label>
+          <select value={subtipo} onChange={(e) => setSubtipo(e.target.value as SubtipoAeronave)}>
+            <option value="">Selecione...</option>
+            {subtiposDisponiveis.map((s) => (
+              <option key={s.value} value={s.value}>{s.label}</option>
+            ))}
+          </select>
+        </div>
+
         <div className={styles.campo}>
           <label>Capacidade</label>
           <input

@@ -1,122 +1,368 @@
 /* ====================== Aeronaves.module.css ========================== */
 
-.pagina {
-  padding: 24px 48px;
-  min-height: calc(100vh - 57px);
-  background-color: #f0f4f8;
+.root {
+  min-height: 100vh;
+  background-color: #0a0f1e;
 }
+
+.pagina {
+  padding: 32px 48px;
+  background-color: #0a0f1e;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(26, 111, 212, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 100%, rgba(77, 184, 255, 0.05) 0%, transparent 50%);
+  font-family: 'Rajdhani', sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Header ── */
 
 .header {
   display: flex;
   align-items: center;
   gap: 24px;
-  margin-bottom: 24px;
   flex-wrap: wrap;
 }
 
 .titulo {
-  font-size: 20px;
-  font-weight: bold;
-  color: #0d1b2e;
+  font-size: 22px;
+  font-weight: 700;
+  color: #e8f4ff;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   white-space: nowrap;
+  position: relative;
 }
+
+.titulo::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: linear-gradient(90deg, #4db8ff, transparent);
+  margin-top: 4px;
+}
+
+/* ── Métricas ── */
 
 .metricas {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   flex: 1;
 }
 
 .card {
-  background-color: #ffffff;
-  border: 1px solid #d0dce8;
-  border-radius: 6px;
-  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(77, 184, 255, 0.15);
+  border-radius: 8px;
+  padding: 14px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   min-width: 90px;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.card:hover {
+  border-color: rgba(77, 184, 255, 0.35);
+  background: rgba(77, 184, 255, 0.06);
 }
 
 .valor {
-  font-size: 24px;
-  font-weight: bold;
-  color: #1a6fd4;
+  font-size: 26px;
+  font-weight: 700;
+  color: #4db8ff;
+  line-height: 1;
+  font-family: 'Rajdhani', sans-serif;
+  letter-spacing: 0.04em;
 }
 
 .rotulo {
-  font-size: 12px;
-  color: #7aafd4;
+  font-size: 11px;
+  color: rgba(77, 184, 255, 0.5);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
+
+/* ── Ações do topo ── */
 
 .acoesTopo {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   align-items: center;
 }
 
+.filtroWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.filtroIcon {
+  position: absolute;
+  left: 12px;
+  color: rgba(77, 184, 255, 0.4);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
 .filtro {
-  padding: 8px 12px;
-  border: 1px solid #d0dce8;
-  border-radius: 4px;
-  font-size: 14px;
-  color: #0d1b2e;
-  background-color: #f0f4f8;
+  padding: 9px 14px 9px 38px;
+  border: 1px solid rgba(77, 184, 255, 0.2);
+  border-radius: 6px;
+  font-size: 13px;
+  color: #c8dff0;
+  background: rgba(255, 255, 255, 0.04);
   outline: none;
-  width: 300px;
+  width: 280px;
+  transition: border-color 0.2s, background 0.2s;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.filtro::placeholder {
+  color: rgba(200, 223, 240, 0.3);
 }
 
 .filtro:focus {
-  border-color: #4db8ff;
+  border-color: rgba(77, 184, 255, 0.5);
+  background: rgba(77, 184, 255, 0.06);
 }
 
 .btnNovo {
-  background-color: #1a6fd4;
-  color: #ffffff;
+  background: linear-gradient(135deg, #1a6fd4, #4db8ff);
+  color: #fff;
   border: none;
-  padding: 8px 16px;
-  border-radius: 4px;
+  padding: 9px 18px;
+  border-radius: 6px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  font-family: 'Rajdhani', sans-serif;
+  transition: opacity 0.2s, transform 0.1s;
   white-space: nowrap;
 }
 
 .btnNovo:hover {
-  background-color: #4db8ff;
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+/* ── Cards de subtipo ── */
+
+.subtiposGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.subtipoCard {
+  position: relative;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(77, 184, 255, 0.12);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.subtipoCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(26, 111, 212, 0.2);
+}
+
+.subtipoCard[data-tipo="comercial"]:hover {
+  border-color: rgba(77, 184, 255, 0.4);
+}
+
+.subtipoCard[data-tipo="militar"]:hover {
+  border-color: rgba(77, 255, 170, 0.4);
+}
+
+/* Card ativo (filtro selecionado) */
+.subtipoAtivo {
+  border-color: #4db8ff !important;
+  box-shadow: 0 0 20px rgba(77, 184, 255, 0.2);
+}
+
+.subtipoAtivo[data-tipo="militar"] {
+  border-color: #4dffaa !important;
+  box-shadow: 0 0 20px rgba(77, 255, 170, 0.2);
+}
+
+/* Barra inferior do card ativo */
+.subtipoAtivoBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #1a6fd4, #4db8ff);
+}
+
+.subtipoAtivo[data-tipo="militar"] .subtipoAtivoBar {
+  background: linear-gradient(90deg, #00c97a, #4dffaa);
+}
+
+.subtipoImgWrap {
+  position: relative;
+  width: 100%;
+  height: 100px;
+  overflow: hidden;
+}
+
+.subtipoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  object-position: center 30%;
+}
+
+.subtipoCard:hover .subtipoImg {
+  transform: scale(1.05);
+}
+
+.subtipoGlow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 30%, rgba(10, 15, 30, 0.8) 100%);
+  pointer-events: none;
+}
+
+.subtipoInfo {
+  padding: 8px 12px 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.subtipoQtd {
+  font-size: 22px;
+  font-weight: 700;
+  color: #4db8ff;
+  line-height: 1;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.subtipoLabel {
+  font-size: 11px;
+  color: rgba(77, 184, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── Indicador de filtro ativo ── */
+
+.filtroAtivo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: #7aafd4;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.filtroAtivo strong {
+  color: #4db8ff;
+}
+
+.filtroAtivo button {
+  background: none;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+  padding: 2px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  font-family: 'Rajdhani', sans-serif;
+  transition: background 0.15s;
+}
+
+.filtroAtivo button:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* ── Tabela ── */
+
+.tabelaWrap {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(77, 184, 255, 0.12);
+  border-radius: 10px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
 }
 
 .tabela {
   width: 100%;
   border-collapse: collapse;
-  background-color: #ffffff;
-  border-radius: 6px;
-  overflow: hidden;
-  border: 1px solid #d0dce8;
 }
 
 .tabela th {
-  background-color: #0d1b2e;
-  color: #ffffff;
-  padding: 12px 16px;
+  background: rgba(26, 111, 212, 0.12);
+  color: rgba(77, 184, 255, 0.7);
+  padding: 13px 18px;
   text-align: left;
-  font-size: 13px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(77, 184, 255, 0.1);
+  font-family: 'Rajdhani', sans-serif;
 }
 
 .tabela td {
-  padding: 12px 16px;
-  font-size: 13px;
-  color: #0d1b2e;
-  border-bottom: 1px solid #d0dce8;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: #c8dff0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  font-family: 'Rajdhani', sans-serif;
+  vertical-align: middle;
 }
 
 .tabela tr:last-child td {
   border-bottom: none;
 }
 
-.tabela tr:hover td {
-  background-color: #f0f4f8;
+.tabela tbody tr {
+  transition: background 0.15s;
 }
+
+.tabela tbody tr:hover td {
+  background: rgba(77, 184, 255, 0.04);
+}
+
+/* ── Badges de tipo ── */
+
+.tipo {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: 'Rajdhani', sans-serif;
+  display: inline-block;
+}
+
+.tipoCOMERCIAL {
+  background: rgba(77, 184, 255, 0.12);
+  color: #7dd3fc;
+  border: 1px solid rgba(77, 184, 255, 0.3);
+}
+
+.tipoMILITAR {
+  background: rgba(77, 255, 170, 0.08);
+  color: #4dffaa;
+  border: 1px solid rgba(77, 255, 170, 0.3);
+}
+
+/* ── Ações ── */
 
 .acoes {
   display: flex;
@@ -125,62 +371,128 @@
 
 .btnDetalhar {
   background: none;
-  border: 1px solid #1a6fd4;
-  color: #1a6fd4;
-  padding: 4px 10px;
-  border-radius: 4px;
+  border: 1px solid rgba(26, 111, 212, 0.4);
+  color: #4db8ff;
+  padding: 5px 12px;
+  border-radius: 5px;
   cursor: pointer;
   font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-family: 'Rajdhani', sans-serif;
+  transition: background 0.15s, border-color 0.15s;
 }
 
 .btnDetalhar:hover {
-  background-color: #1a6fd4;
-  color: #ffffff;
+  background: rgba(77, 184, 255, 0.12);
+  border-color: rgba(77, 184, 255, 0.6);
 }
 
 .btnEditar {
   background: none;
-  border: 1px solid #7aafd4;
-  color: #7aafd4;
-  padding: 4px 10px;
-  border-radius: 4px;
+  border: 1px solid rgba(77, 184, 255, 0.3);
+  color: #4db8ff;
+  padding: 5px 12px;
+  border-radius: 5px;
   cursor: pointer;
   font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-family: 'Rajdhani', sans-serif;
+  transition: background 0.15s, border-color 0.15s;
 }
 
 .btnEditar:hover {
-  background-color: #7aafd4;
-  color: #ffffff;
+  background: rgba(77, 184, 255, 0.12);
+  border-color: rgba(77, 184, 255, 0.6);
 }
 
 .btnExcluir {
   background: none;
-  border: 1px solid #e74c3c;
-  color: #e74c3c;
-  padding: 4px 10px;
-  border-radius: 4px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+  padding: 5px 12px;
+  border-radius: 5px;
   cursor: pointer;
   font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-family: 'Rajdhani', sans-serif;
+  transition: background 0.15s, border-color 0.15s;
 }
 
 .btnExcluir:hover {
-  background-color: #e74c3c;
-  color: #ffffff;
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.6);
 }
 
-.tipo {
+/* ── Empty state ── */
+
+.empty {
+  text-align: center;
+  padding: 48px 0;
+  color: rgba(200, 223, 240, 0.3);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+}
+
+.headerDireita {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── Filtros rápidos ── */
+.filtrosRapidos {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.btnFiltro {
+  background: none;
+  border: 1px solid rgba(77, 184, 255, 0.25);
+  color: rgba(200, 223, 240, 0.6);
+  padding: 3px 10px;
+  border-radius: 20px;
+  cursor: pointer;
   font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 10px;
-  font-weight: bold;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-family: 'Rajdhani', sans-serif;
+  transition: all 0.15s;
 }
 
-.tipoCOMERCIAL {
-  background-color: #dbeafe;
-  color: #1a6fd4;
+.btnFiltro[data-tipo="comercial"]:hover,
+.btnFiltro[data-tipo="comercial"].btnFiltroAtivo,
+.btnFiltroAtivo[data-tipo="comercial"] {
+  border-color: #4db8ff;
+  color: #4db8ff;
+  background: rgba(77, 184, 255, 0.08);
 }
 
-.tipoMILITAR {
-  background-color: #fef3c7;
-  color: #92400e;
+.btnFiltro[data-tipo="militar"]:hover,
+.btnFiltroAtivo[data-tipo="militar"] {
+  border-color: #4dffaa;
+  color: #4dffaa;
+  background: rgba(77, 255, 170, 0.08);
+}
+
+.btnFiltroLimpar {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(200, 223, 240, 0.4);
+  padding: 3px 10px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-family: 'Rajdhani', sans-serif;
+  transition: all 0.15s;
+}
+
+.btnFiltroLimpar:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: rgba(200, 223, 240, 0.8);
 }

@@ -10,7 +10,11 @@
     "dev": "nodemon --watch src --ext ts --exec ts-node src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "loadtest": "ts-node scripts/loadTest.ts"
+    "loadtest": "ts-node scripts/loadTest.ts",
+    "seed": "ts-node prisma/seed.ts"
+  },
+  "prisma": {
+    "seed": "ts-node prisma/seed.ts"
   },
   "dependencies": {
     "@prisma/adapter-mariadb": "^7.8.0",

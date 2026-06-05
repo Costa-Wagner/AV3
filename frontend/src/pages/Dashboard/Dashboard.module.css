@@ -1,75 +1,465 @@
-/* ========================= Dashboard.module.css =========================== */
+/* =========================== Dashboard.module.css =========================== */
 
-.pagina {
-  padding: 24px 48px;
-  min-height: calc(100vh - 57px);
-  background-color: #f0f4f8;
+/* ─── Root & Layout ──────────────────────────────────────── */
+
+.root {
+  height: 100vh;
+  overflow: hidden;
+  background-color: #0a0f1e;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
 }
 
-.boasVindas {
+.pagina {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+}
+
+/* ─── Header de boas-vindas ──────────────────────────────── */
+
+.header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 32px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid #d0dce8;
+  gap: 16px;
 }
 
-.boasVindasTitulo {
-  font-size: 22px;
-  font-weight: 700;
-  color: #0d1b2e;
-  margin: 0 0 4px;
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.boasVindasData {
-  font-size: 13px;
+.saudacao {
+  font-size: 20px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.saudacao strong {
+  color: #4db8ff;
+}
+
+.dataAtual {
+  font-size: 12px;
   color: #7aafd4;
   margin: 0;
   text-transform: capitalize;
 }
 
-.secao {
-  margin-bottom: 32px;
-}
+/* ─── Alerta de prazo ────────────────────────────────────── */
 
-.tituloSecao {
-  font-size: 16px;
-  font-weight: bold;
-  margin-bottom: 12px;
-  color: #0d1b2e;
-}
-
-.cards {
+.alerta {
   display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: rgba(231, 76, 60, 0.12);
+  border: 1px solid rgba(231, 76, 60, 0.4);
+  border-radius: 8px;
+  padding: 8px 14px;
+  color: #ff6b6b;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
 }
 
-.card {
-  background-color: #ffffff;
-  border: 1px solid #d0dce8;
-  border-radius: 6px;
-  padding: 16px 24px;
+.alerta:hover {
+  background: rgba(231, 76, 60, 0.2);
+}
+
+.alertaIcone {
+  font-size: 14px;
+}
+
+/* ─── KPIs ───────────────────────────────────────────────── */
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.kpi {
+  background: linear-gradient(135deg, #0d1b2e 0%, #0f2140 100%);
+  border: 1px solid #1e3a5f;
+  border-radius: 10px;
+  padding: 14px 20px;
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 4px;
-  cursor: pointer;
-  min-width: 90px;
 }
 
-.card:hover {
-  border-color: #4db8ff;
+.kpiValor {
+  font-size: 28px;
+  font-weight: 700;
+  color: #4db8ff;
+  line-height: 1;
 }
 
-.valor {
-  font-size: 24px;
-  font-weight: bold;
-  color: #1a6fd4;
-}
-
-.rotulo {
-  font-size: 12px;
+.kpiLabel {
+  font-size: 11px;
   color: #7aafd4;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ─── Bloco central: Comercial + Militar lado a lado ─────── */
+
+.blocoAeronaves {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0 24px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Divisória sutil entre comercial e militar */
+.divisoria {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #1e3a5f 20%,
+    #1e3a5f 80%,
+    transparent
+  );
+  align-self: stretch;
+}
+
+/* ─── Seção (comercial ou militar) ───────────────────────── */
+
+.secao {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.secaoHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.secaoBadge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.secaoBadge[data-tipo="comercial"] {
+  background: rgba(26, 111, 212, 0.2);
+  color: #4db8ff;
+  border: 1px solid rgba(77, 184, 255, 0.3);
+}
+
+.secaoBadge[data-tipo="militar"] {
+  background: rgba(26, 212, 111, 0.1);
+  color: #4dffaa;
+  border: 1px solid rgba(77, 255, 170, 0.3);
+}
+
+.secaoBadge[data-tipo="admin"] {
+  background: rgba(212, 111, 26, 0.1);
+  color: #ffaa4d;
+  border: 1px solid rgba(255, 170, 77, 0.3);
+}
+
+.secaoTitulo {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+.secaoTotal {
+  margin-left: auto;
+  font-size: 11px;
+  color: #7aafd4;
+}
+
+/* ─── Grid de subtipos: 2 cards lado a lado ──────────────── */
+
+.subtiposGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ─── Card de subtipo ────────────────────────────────────── */
+
+.subtipoCard {
+  position: relative;
+  background: linear-gradient(160deg, #0d1b2e 0%, #091628 100%);
+  border: 1px solid #1e3a5f;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.subtipoCard:hover {
+  border-color: #4db8ff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(26, 111, 212, 0.25);
+}
+
+/* Imagem holográfica — altura fixa compacta */
+.subtipoImgWrap {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.subtipoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.4s ease;
+}
+
+.subtipoCard:hover .subtipoImg {
+  transform: scale(1.05);
+}
+
+/* Glow overlay */
+.subtipoGlow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 30%,
+    rgba(10, 15, 30, 0.8) 100%
+  );
+  pointer-events: none;
+}
+
+/* Info */
+.subtipoInfo {
+  padding: 9px 20px 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 15px;
+}
+
+.subtipoQtd {
+  font-size: 24px;
+  font-weight: 700;
+  color: #4db8ff;
+  line-height: 1;
+}
+
+.subtipoLabel {
+  font-size: 11px;
+  color: #7aafd4;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ─── Admin ──────────────────────────────────────────────── */
+
+.secaoAdmin {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-top: 1px solid #1e3a5f;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.adminCards {
+  display: flex;
+  gap: 12px;
+}
+
+.adminCard {
+  background: linear-gradient(135deg, #0d1b2e, #0f2140);
+  border: 1px solid #1e3a5f;
+  border-radius: 10px;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.adminCard:hover {
+  border-color: #ffaa4d;
+  box-shadow: 0 4px 16px rgba(255, 170, 77, 0.15);
+}
+
+.adminIcone {
+  font-size: 18px;
+}
+
+.adminLabel {
+  font-size: 13px;
+  color: #d0dce8;
+}
+
+/* ─── Barra de Funcionários (Admin) ─────────────────────── */
+ 
+.secaoAdmin:hover {
+  background: rgba(255, 170, 77, 0.05);
+}
+ 
+.funcMetricas {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+ 
+.funcItem {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+ 
+.funcValor {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffaa4d;
+  line-height: 1;
+}
+ 
+.funcLabel {
+  font-size: 11px;
+  color: #7aafd4;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+ 
+.funcDivisor {
+  width: 1px;
+  height: 20px;
+  background: #1e3a5f;
+}
+ 
+.funcSeta {
+  margin-left: auto;
+  color: #7aafd4;
+  font-size: 16px;
+  transition: transform 0.2s;
+}
+ 
+.secaoAdmin:hover .funcSeta {
+  transform: translateX(4px);
+}
+
+/* ── Responsividade Dashboard ── */
+
+@media (max-width: 768px) {
+  .root {
+    height: auto;
+    overflow: visible;
+  }
+
+  .pagina {
+    overflow: visible;
+    padding: 16px;
+  }
+
+  /* Header empilha verticalmente */
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .alerta {
+    width: 100%;
+  }
+
+  /* KPIs em coluna única */
+  .kpis {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .kpiValor {
+    font-size: 22px;
+  }
+
+  .kpiLabel {
+    font-size: 10px;
+  }
+
+  /* Comercial e Militar empilhados */
+  .blocoAeronaves {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* Esconde divisória vertical */
+  .divisoria {
+    display: none;
+  }
+
+  /* Cards de subtipo em 2 colunas menores */
+  .subtiposGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .subtipoImgWrap {
+    height: 120px;
+  }
+
+  .subtipoInfo {
+    padding: 6px 12px;
+    gap: 8px;
+  }
+
+  .subtipoQtd {
+    font-size: 18px;
+  }
+
+  /* Admin bar empilha */
+  .funcMetricas {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .funcDivisor {
+    display: none;
+  }
+
+  .funcValor {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .kpis {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .subtiposGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .subtipoImgWrap {
+    height: 140px;
+  }
 }
